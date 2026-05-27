@@ -56,7 +56,7 @@ export const columns: ColumnDef<ItemPublic>[] = [
             !description && "italic",
           )}
         >
-          {description || "No description"}
+          {description ?? "No description"}
         </span>
       )
     },

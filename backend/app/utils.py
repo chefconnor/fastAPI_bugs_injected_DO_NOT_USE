@@ -118,6 +118,6 @@ def verify_password_reset_token(token: str) -> str | None:
         decoded_token = jwt.decode(
             token, settings.SECRET_KEY, algorithms=[security.ALGORITHM]
         )
-        return str(decoded_token["sub"])
+        return str(decoded_token["sub"]).lower()
     except InvalidTokenError:
         return None

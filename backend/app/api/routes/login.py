@@ -86,8 +86,6 @@ def reset_password(session: SessionDep, body: NewPassword) -> Message:
     if not user:
         # Don't reveal that the user doesn't exist - use same error as invalid token
         raise HTTPException(status_code=400, detail="Invalid token")
-    elif not user.is_active:
-        raise HTTPException(status_code=400, detail="Inactive user")
     user_in_update = UserUpdate(password=body.new_password)
     crud.update_user(
         session=session,

@@ -29,7 +29,6 @@ def read_items(
         count_statement = (
             select(func.count())
             .select_from(Item)
-            .where(Item.owner_id == current_user.id)
         )
         count = session.exec(count_statement).one()
         statement = (
@@ -104,8 +103,6 @@ def delete_item(
     Delete an item.
     """
     item = session.get(Item, id)
-    if not item:
-        raise HTTPException(status_code=404, detail="Item not found")
     if not current_user.is_superuser and (item.owner_id != current_user.id):
         raise HTTPException(status_code=403, detail="Not enough permissions")
     session.delete(item)
